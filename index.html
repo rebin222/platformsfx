@@ -5,10 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="ZenithFX provides advanced trading technology solutions including trading platforms, CRM, and brokerage setup services.">
-    <title>ZenithFX | Advanced Trading Technology Provider</title>
+        content="ZenithFX builds complete tech ecosystems — CRM, trading platforms, betting systems, websites, and VoIP solutions for ambitious businesses.">
+    <title>ZenithFX | Tech Systems That Power Business</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700;800&family=Exo+2:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -16,524 +18,95 @@
 
 <body>
     <!-- Header -->
-    <header class="header dark" id="header">
+    <header class="header" id="header">
         <div class="container header-container">
             <div class="logo">
-                <a href="#">
-                    <img src="images/zenithfx_logo.png" alt="ZenithFX Logo" class="logo-icon"
-                        style="border-radius: 8px;">
+                <a href="#/">
+                    <img src="images/zenithfx_logo.png" alt="ZenithFX Logo" class="logo-icon">
                     <span>ZenithFX</span>
                 </a>
             </div>
-            <nav class="nav">
+            <nav class="nav" id="mainNav">
                 <ul class="nav-links">
-                    <li class="active"><a href="#">Home</a></li>
-                    <li><a href="#about">About us</a></li>
+                    <li><a href="#/" class="nav-link" data-route="/">Home</a></li>
                     <li class="dropdown">
-                        <a href="#">Solutions <i class="fa-solid fa-chevron-down"></i></a>
+                        <a href="#" class="nav-link dropdown-trigger">Services <i
+                                class="fa-solid fa-chevron-down"></i></a>
                         <ul class="dropdown-menu">
-                            <li><a href="#">ZenithFX CRM</a></li>
-                            <li><a href="#">ZFX WebTrader</a></li>
-                            <li><a href="#">ZenithFX Mobile App</a></li>
+                            <li><a href="#/crm"><i class="fa-solid fa-users-gear"></i> CRM</a></li>
+                            <li><a href="#/trading"><i class="fa-solid fa-chart-line"></i> Trading Platforms</a></li>
+                            <li><a href="#/betting"><i class="fa-solid fa-dice"></i> Betting Platforms</a></li>
+                            <li><a href="#/websites"><i class="fa-solid fa-globe"></i> Website Creation</a></li>
+                            <li><a href="#/voip"><i class="fa-solid fa-phone-volume"></i> VoIP Solutions</a></li>
                         </ul>
                     </li>
-                    <li class="dropdown">
-                        <a href="#">Services <i class="fa-solid fa-chevron-down"></i></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="#">RDP Cloud Server</a></li>
-                            <li><a href="#">Financial Charts</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#/about" class="nav-link" data-route="/about">About</a></li>
+                    <li><a href="#/contact" class="nav-link" data-route="/contact">Contact</a></li>
                 </ul>
             </nav>
             <div class="header-right">
-                <div class="header-socials">
-                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
-                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                </div>
-                <a href="#contact" class="btn btn-contact">Contact</a>
-                <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+                <a href="#/contact" class="btn btn-primary btn-sm">Get Started</a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-shapes">
-            <div class="hero-shape hero-shape-1"></div>
-            <div class="hero-shape hero-shape-2"></div>
-            <div class="hero-shape hero-shape-3"></div>
-        </div>
-        <div class="container hero-container">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <span class="badge-dot"></span>
-                    Trusted by 5,000+ Brokerages Worldwide
-                </div>
-                <h1 class="hero-title">
-                    Maximize Your Brokerage's Activities Potential With <span>Advanced Trading Technology</span>
-                    Provider By ZenithFX
-                </h1>
-                <p class="hero-subtext">We provide you a set of trading technology solutions that help open your
-                    brokerage company.</p>
-                <div class="hero-actions">
-                    <a href="#contact" class="btn btn-primary">
-                        <span>Get a Quote</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <!-- Interactive Mobile Multi-device Container -->
-                <div class="hero-smartphones-container">
-                    <div class="hero-glow-orb"></div>
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <nav class="mobile-nav-content">
+            <ul>
+                <li><a href="#/">Home</a></li>
+                <li><a href="#/crm">CRM</a></li>
+                <li><a href="#/trading">Trading Platforms</a></li>
+                <li><a href="#/betting">Betting Platforms</a></li>
+                <li><a href="#/websites">Website Creation</a></li>
+                <li><a href="#/voip">VoIP Solutions</a></li>
+                <li><a href="#/about">About</a></li>
+                <li><a href="#/contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
 
-                    <div class="smartphone-frame phone-left">
-                        <div class="notch"></div>
-                        <img src="images/phone_ui_1.png" alt="Mobile Trading UI 1">
-                    </div>
-
-                    <div class="smartphone-frame phone-center">
-                        <div class="notch"></div>
-                        <img src="images/phone_ui_2.png" alt="Mobile Trading UI 2">
-                    </div>
-
-                    <div class="smartphone-frame phone-right">
-                        <div class="notch"></div>
-                        <img src="images/phone_ui_3.png" alt="Mobile Trading UI 3">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="stats-section">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="stat-number">5364<span>+</span></div>
-                    <div class="stat-label">Satisfied Customer</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">2387<span>+</span></div>
-                    <div class="stat-label">Successful Project</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">10<span>+</span></div>
-                    <div class="stat-label">Years in Business</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">24/7</div>
-                    <div class="stat-label">Expert Support</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Who We Are Section -->
-    <section class="section who-section" id="about">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">About Us</span>
-                <h2 class="section-title">Who we are</h2>
-            </div>
-            <div class="who-container">
-                <div class="who-image">
-                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80"
-                        alt="Team working">
-                </div>
-                <div class="who-content">
-                    <p class="section-desc" style="text-align: left; margin-bottom: 20px;">We are the leading forex
-                        technology provider, offering clients worldwide access to our own Broker Solutions HUB. Our team
-                        is a blend of high-class business consultants, experienced in working with Forex Brokers and IT
-                        experts from the FinTech industry.</p>
-                    <p class="section-desc" style="text-align: left; margin-bottom: 24px;">We seek to provide you with
-                        the latest technology as we guarantee you fast execution of your orders while maintaining the
-                        security of your investment.</p>
-                    <div class="who-features">
-                        <div class="who-feature">
-                            <i class="fa-solid fa-check"></i>
-                            <span>Multiple tradable assets</span>
-                        </div>
-                        <div class="who-feature">
-                            <i class="fa-solid fa-check"></i>
-                            <span>Cross device trading platform</span>
-                        </div>
-                        <div class="who-feature">
-                            <i class="fa-solid fa-check"></i>
-                            <span>Full security of funds</span>
-                        </div>
-                        <div class="who-feature">
-                            <i class="fa-solid fa-check"></i>
-                            <span>Cutting edge trading tools</span>
-                        </div>
-                    </div>
-                    <a href="#contact" class="who-cta">
-                        <span>Want to start your brokerage firm with low risk and investment ?</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Products Section -->
-    <section class="section products-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">What We Offer</span>
-                <h2 class="section-title">Our Products</h2>
-            </div>
-            <div class="products-grid">
-                <div class="product-card">
-                    <div class="product-image">
-                        <i class="fa-solid fa-laptop-code" style="font-size: 4rem; color: var(--color-primary);"></i>
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-title">ZFX PLATFORM</h3>
-                        <p class="product-desc">A modern platform with a comfortable and responsive modern design, the
-                            main screen enables you prices curve of commodities, stocks and foreign and digital
-                            Currencies prices in real time, with many trading tools that allow you clients to know
-                            market trends and help you make the right decisions.</p>
-                        <a href="#" class="product-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        <i class="fa-solid fa-users-gear" style="font-size: 4rem; color: var(--color-primary);"></i>
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-title">CRM</h3>
-                        <p class="product-desc">With ZenithFX CRM, you can manage your trading company effectively and
-                            professionally. You can supervise all the responsibilities of your employees, monitor their
-                            activities and follow up on their tasks, as well as manage affiliate marketers and setup
-                            your campaigns.</p>
-                        <a href="#" class="product-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        <i class="fa-solid fa-globe" style="font-size: 4rem; color: var(--color-primary);"></i>
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-title">Website Building</h3>
-                        <p class="product-desc">When it comes to building a website for your business, you need to be
-                            aware that the website should have all the necessary information, tools and resources for
-                            your services. Therefore we will be providing you everything you need and more.</p>
-                        <a href="#" class="product-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        <i class="fa-solid fa-server" style="font-size: 4rem; color: var(--color-primary);"></i>
-                    </div>
-                    <div class="product-content">
-                        <h3 class="product-title">RDP Cloud Server</h3>
-                        <p class="product-desc">With our provided cloud server, you will be able to control, organize
-                            and storage data and resources to meet changing needs, you will also have a powerful
-                            physical or virtual infrastructure that delivers applications, processes information or
-                            provide data storage.</p>
-                        <a href="#" class="product-link">Learn more <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Awards Section -->
-    <section class="awards-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">ZenithFX Award-winning technology</h2>
-                <p class="section-desc">ZenithFX helping Brokers worldwide increase the potential of their business and
-                    stand out on the forex market</p>
-            </div>
-            <div class="awards-grid">
-                <div class="award-item">
-                    <i class="fa-solid fa-trophy"></i>
-                    <span class="award-text">The Forex Expo Dubai 2023</span>
-                </div>
-                <div class="award-item">
-                    <i class="fa-solid fa-medal"></i>
-                    <span class="award-text">The Best Trading Platform 2022</span>
-                </div>
-                <div class="award-item">
-                    <i class="fa-solid fa-award"></i>
-                    <span class="award-text">The Best Technology Provider 2021</span>
-                </div>
-                <div class="award-item">
-                    <i class="fa-solid fa-star"></i>
-                    <span class="award-text">The Best CRM Provider 2022</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Choose Section -->
-    <section class="section why-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Our Approach</span>
-                <h2 class="section-title">Why choose ZenithFX</h2>
-            </div>
-            <div class="why-grid">
-                <div class="why-card">
-                    <div class="why-icon">
-                        <i class="fa-solid fa-lightbulb"></i>
-                    </div>
-                    <h3 class="why-title">Best solutions in one place</h3>
-                    <p class="why-desc">Our technical team has a deep knowledge and understanding of today's brokerage
-                        technology solutions.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">
-                        <i class="fa-solid fa-chart-line"></i>
-                    </div>
-                    <h3 class="why-title">Developing</h3>
-                    <p class="why-desc">Our professional services includes whatever the brokerage needs to become
-                        competitive company in the FX markets.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">
-                        <i class="fa-solid fa-heart"></i>
-                    </div>
-                    <h3 class="why-title">Client's satisfaction</h3>
-                    <p class="why-desc">We believe that our clients are our success partners, therefore we make sure
-                        that the broker is satisfied.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">
-                        <i class="fa-solid fa-tags"></i>
-                    </div>
-                    <h3 class="why-title">The most competitive offers in market</h3>
-                    <p class="why-desc">ZenithFX is always providing the highest quality of services for the customers
-                        at the best prices.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">
-                        <i class="fa-solid fa-headset"></i>
-                    </div>
-                    <h3 class="why-title">Professional customers care</h3>
-                    <p class="why-desc">Our professional team and support staff is one of the best in the field, ready
-                        to guide you.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon">
-                        <i class="fa-solid fa-palette"></i>
-                    </div>
-                    <h3 class="why-title">Creativity</h3>
-                    <p class="why-desc">ZenithFX has proven itself as one of the most creative forex solutions
-                        providers.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Custom Solutions Section -->
-    <section class="section custom-section section-dark">
-        <div class="container custom-container">
-            <div class="custom-content">
-                <span class="section-label">Custom Solutions</span>
-                <h2 class="section-title">Grow your Brokerage business with our custom solutions.</h2>
-                <p class="section-desc">We offer tailor-made solutions with custom tools and individual offer. Check how
-                    we can change your business.</p>
-                <a href="#contact" class="btn btn-primary" style="margin-top: 24px;">
-                    Get offer in 30 seconds
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-            <div class="custom-image">
-                <i class="fa-solid fa-rocket" style="font-size: 12rem; color: rgba(255,255,255,0.1);"></i>
-            </div>
-        </div>
-    </section>
-
-    <!-- Lead Gen Section -->
-    <section class="section lead-section" id="contact">
-        <div class="container lead-container">
-            <span class="section-label">Free Resource</span>
-            <h2 class="section-title">Ready to dive into the world of Brokerage?</h2>
-            <p class="section-desc">Are you interested in entering the fast-paced and exciting world of financial
-                services? Then, you've come to the right place!</p>
-            <p class="section-desc" style="margin-top: 16px;">Our playbooks cover all the main questions you may have as
-                you consider what's required to open a licensed brokerage company. Playbook "How to Start Your Own
-                Forex/CFD Brokerage" provides a complete breakdown of everything that goes into a modern brokerage.</p>
-            <form class="lead-form">
-                <input type="email" class="lead-input" placeholder="Enter your email address" required>
-                <button type="submit" class="btn btn-primary">SEND ME THE GUIDE</button>
-            </form>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="section faq-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Got Questions?</span>
-                <h2 class="section-title">Ask Our Expert</h2>
-                <p class="section-desc">We care about the success of our clients, that's why we happily share our
-                    business know-how and guide future brokers on how to start a forex business.</p>
-            </div>
-            <div class="faq-list">
-                <div class="faq-item">
-                    <button class="faq-header">
-                        <span><span class="faq-number">01</span> WHY SHOULD I CHOOSE THE FOREX MARKET TO INVEST AND DO
-                            BUSINESS?</span>
-                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
-                    </button>
-                    <div class="faq-content">
-                        <p>There are a lot of reasons that motivate business men to invest in the forex market such as:
-                            The Forex market is the most liquid market in the world, offering a huge number of financial
-                            instruments for trading with great leverage. Business hours are 24 hours a day, 5 days a
-                            week. With creative marketing campaigns and professional sales team you will be having a lot
-                            of leads and traders.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-header">
-                        <span><span class="faq-number">02</span> WHAT IS FOREX BROKERAGE BUSINESS AND WHAT ARE ITS
-                            FEATURES?</span>
-                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
-                    </button>
-                    <div class="faq-content">
-                        <p>Forex brokers are specialized companies that focus on the provision of intermediary services
-                            in the international currency market. In particular, they are intermediaries between retail
-                            clients and financial institutions. Brokers are the ones who enable individual traders to
-                            have access to trading on the exchange market.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-header">
-                        <span><span class="faq-number">03</span> HOW TO LAUNCH FOREX BROKERAGE COMPANY?</span>
-                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
-                    </button>
-                    <div class="faq-content">
-                        <p>These are the most important 4 steps: Identify target audience and conduct market analysis,
-                            Establish a robust technology infrastructure including trading platforms and CRM systems,
-                            Obtain necessary licenses and regulatory compliance, Develop marketing strategies and
-                            partnerships to attract traders.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-header">
-                        <span><span class="faq-number">04</span> HOW TO DETERMINE THE CHARACTERISTICS OF THE TARGETED
-                            AUDIENCE?</span>
-                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
-                    </button>
-                    <div class="faq-content">
-                        <p>It is essential to thoroughly analyze your competitors and identify your target audience when
-                            launching an FX broker. Several parameters need to be considered, such as age, hobby, income
-                            level, country of residence, etc.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-header">
-                        <span><span class="faq-number">05</span> HOW MUCH TIME DO I NEED TO ESTABLISH AN FX
-                            BROKERAGE?</span>
-                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
-                    </button>
-                    <div class="faq-content">
-                        <p>The timeline for establishing a forex brokerage can vary depending on several factors
-                            including licensing requirements, technology setup, and regulatory compliance. Typically, it
-                            can take anywhere from 3 to 6 months for a complete setup.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Blog Section -->
-    <section class="section blog-section" id="blog">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Insights</span>
-                <h2 class="section-title">Trending Today</h2>
-            </div>
-            <div class="blog-grid">
-                <article class="blog-card">
-                    <div class="blog-image">
-                        <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=600&q=80"
-                            alt="Trading">
-                    </div>
-                    <div class="blog-content">
-                        <span class="blog-tag">Trading</span>
-                        <h3 class="blog-title">The Secrets to Becoming a Successful Financial Broker in 2025: A
-                            Comprehensive Guide</h3>
-                        <p class="blog-excerpt">Discover the key strategies and insights for success in the financial
-                            brokerage industry.</p>
-                    </div>
-                </article>
-                <article class="blog-card">
-                    <div class="blog-image">
-                        <img src="https://images.unsplash.com/photo-1620245648817-4fa50da0f262?auto=format&fit=crop&w=600&q=80"
-                            alt="Brokerage">
-                    </div>
-                    <div class="blog-content">
-                        <span class="blog-tag">Business</span>
-                        <h3 class="blog-title">Start a Brokerage Firm in 2025: Essential Steps for Success</h3>
-                        <p class="blog-excerpt">Learn the essential steps to launch your own brokerage firm
-                            successfully.</p>
-                    </div>
-                </article>
-                <article class="blog-card">
-                    <div class="blog-image">
-                        <img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=600&q=80"
-                            alt="Crypto">
-                    </div>
-                    <div class="blog-content">
-                        <span class="blog-tag">Crypto</span>
-                        <h3 class="blog-title">Trump's Cryptocurrency Political Exploitation or Investment Opportunity?
-                        </h3>
-                        <p class="blog-excerpt">Analyzing the intersection of politics and cryptocurrency investments.
-                        </p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
+    <!-- Main SPA Content -->
+    <main id="app"></main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <h3 class="footer-title">ZenithFX</h3>
-                    <p>Stay updated with our latest offers and tech news. We provide comprehensive trading technology
-                        solutions for forex brokerages worldwide.</p>
+                    <h3 class="footer-logo">ZenithFX</h3>
+                    <p>We build complete tech ecosystems for ambitious businesses. From CRM to trading platforms — everything you need, under one roof.</p>
                     <div class="footer-socials">
-                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
-                        <a href="#"><i class="fa-brands fa-telegram"></i></a>
-                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
                     </div>
                 </div>
                 <div class="footer-links">
-                    <h4>Quick Links</h4>
+                    <h4>Services</h4>
                     <ul>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Solutions</a></li>
-                        <li><a href="#">Services</a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Contact</a></li>
+                        <li><a href="#/crm">CRM Systems</a></li>
+                        <li><a href="#/trading">Trading Platforms</a></li>
+                        <li><a href="#/betting">Betting Platforms</a></li>
+                        <li><a href="#/websites">Website Creation</a></li>
+                        <li><a href="#/voip">VoIP Solutions</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>Solutions</h4>
+                    <h4>Company</h4>
                     <ul>
-                        <li><a href="#">ZFX Platform</a></li>
-                        <li><a href="#">CRM</a></li>
-                        <li><a href="#">WebTrader</a></li>
-                        <li><a href="#">Mobile App</a></li>
+                        <li><a href="#/about">About Us</a></li>
+                        <li><a href="#/contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>Contact Us</h4>
-                    <ul>
+                    <h4>Get in Touch</h4>
+                    <ul class="footer-contact">
                         <li><i class="fa-solid fa-location-dot"></i> Bulgaria & UAE</li>
                         <li><i class="fa-solid fa-phone"></i> +971 50 123 4567</li>
                         <li><i class="fa-solid fa-envelope"></i> info@platformsfx.com</li>
@@ -541,8 +114,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 ZenithFX. All rights reserved. | <a href="#" style="color: inherit;">Privacy Policy</a>
-                </p>
+                <p>&copy; 2026 ZenithFX. All rights reserved.</p>
             </div>
         </div>
     </footer>
