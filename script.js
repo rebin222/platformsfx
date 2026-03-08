@@ -33,6 +33,12 @@ document.addEventListener('DOMContentLoaded', () => {
             app.classList.add('page-enter');
             window.scrollTo({ top: 0, behavior: 'instant' });
 
+            // Accessibility: move focus into new page content for screen readers
+            app.focus();
+
+            // Toggle header style for dark hero only on home page
+            document.body.classList.toggle('hero-is-dark', route === '/');
+
             setTimeout(() => {
                 app.classList.remove('page-enter');
             }, 500);
@@ -58,17 +64,45 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileOverlay = document.getElementById('mobileNavOverlay');
 
     mobileToggle.addEventListener('click', () => {
-        mobileToggle.classList.toggle('active');
+        const isActive = mobileToggle.classList.toggle('active');
+        mobileToggle.setAttribute('aria-expanded', String(isActive));
         mobileOverlay.classList.toggle('open');
+        mobileOverlay.setAttribute('aria-hidden', String(!isActive));
         document.body.classList.toggle('no-scroll');
     });
 
     mobileOverlay.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
             mobileToggle.classList.remove('active');
+            mobileToggle.setAttribute('aria-expanded', 'false');
             mobileOverlay.classList.remove('open');
+            mobileOverlay.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('no-scroll');
         });
+    });
+
+    // Touch-friendly dropdown: allow click to toggle on touch devices
+    document.querySelectorAll('.dropdown-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const menu = trigger.closest('.dropdown').querySelector('.dropdown-menu');
+            const isOpen = menu.classList.toggle('open');
+            trigger.setAttribute('aria-expanded', String(isOpen));
+            // Close other open dropdowns
+            document.querySelectorAll('.dropdown-menu.open').forEach(m => {
+                if (m !== menu) {
+                    m.classList.remove('open');
+                    m.closest('.dropdown').querySelector('.dropdown-trigger').setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    });
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.dropdown')) {
+            document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open'));
+            document.querySelectorAll('.dropdown-trigger[aria-expanded="true"]').forEach(t => t.setAttribute('aria-expanded', 'false'));
+        }
     });
 
     function updateActiveNav() {
@@ -125,13 +159,19 @@ document.addEventListener('DOMContentLoaded', () => {
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const btn = form.querySelector('button[type="submit"]');
-                btn.textContent = 'Message Sent!';
-                btn.classList.add('sent');
+                if (btn.disabled) return; // prevent duplicate submissions
+                btn.disabled = true;
+                btn.textContent = 'Sending...';
                 setTimeout(() => {
-                    btn.textContent = 'Send Message';
-                    btn.classList.remove('sent');
-                    form.reset();
-                }, 3000);
+                    btn.textContent = 'Message Sent!';
+                    btn.classList.add('sent');
+                    setTimeout(() => {
+                        btn.textContent = 'Send Message';
+                        btn.classList.remove('sent');
+                        btn.disabled = false;
+                        form.reset();
+                    }, 3000);
+                }, 600);
             });
         }
     }
@@ -160,13 +200,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function homePage() {
         return `
         <section class="hero-home">
-            <div class="hero-mesh">
-                <img src="images/hero_abstract.png" alt="" class="hero-abstract-img">
-                <img src="images/hero_particles.png" alt="" class="hero-particles-img">
-                <div class="hero-orb hero-orb-1"></div>
-                <div class="hero-orb hero-orb-2"></div>
-                <div class="hero-orb hero-orb-3"></div>
-            </div>
             <div class="container hero-home-inner">
                 <div class="hero-badge reveal">
                     <span class="badge-pulse"></span>
@@ -180,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 <div class="hero-personas reveal">
                     <a href="#/contact" class="persona-card persona-john">
-                        <img src="images/persona_launch.png" alt="" class="persona-img" loading="lazy">
+                        <img src="images/persona_launch.png" alt="" class="persona-img">
                         <div class="persona-text">
                             <h3>Starting something new?</h3>
                             <p>We'll handle the technology — platform, CRM, website, the full stack.</p>
@@ -188,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                     </a>
                     <a href="#/contact" class="persona-card persona-brian">
-                        <img src="images/persona_upgrade.png" alt="" class="persona-img" loading="lazy">
+                        <img src="images/persona_upgrade.png" alt="" class="persona-img">
                         <div class="persona-text">
                             <h3>Already running? Let's upgrade.</h3>
                             <p>Better systems, smoother operations, more capacity. We'll get you there.</p>
@@ -197,13 +230,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     </a>
                 </div>
             </div>
+            <div class="hero-bottom-wave">
+                <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0,0 C360,100 1080,0 1440,80 L1440,100 L0,100 Z"></path>
+                </svg>
+            </div>
         </section>
-
-        <div class="wave-divider wave-divider-dark-to-white">
-            <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0,0 C360,100 1080,0 1440,80 L1440,100 L0,100 Z"></path>
-            </svg>
-        </div>
 
         <section class="services-home has-geo-shapes">
             <div class="container">
@@ -222,8 +254,8 @@ document.addEventListener('DOMContentLoaded', () => {
         </section>
 
         <div class="wave-divider wave-divider-light-to-white">
-            <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0,40 C480,100 960,0 1440,60 L1440,80 L0,80 Z"></path>
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,60 C240,120 480,0 720,60 C960,120 1200,20 1440,80 L1440,120 L0,120 Z"></path>
             </svg>
         </div>
 
@@ -243,48 +275,55 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         </section>
 
-        <div class="wave-divider wave-divider-white-to-cyan">
+        <div class="wave-divider wave-divider-white-to-dark">
             <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0,20 C320,80 720,0 1440,50 L1440,80 L0,80 Z" fill="var(--cyan)"></path>
+                <path d="M0,20 C320,80 720,0 1440,50 L1440,80 L0,80 Z" fill="#0B1221"></path>
             </svg>
         </div>
 
         <section class="trust-section">
             <div class="container">
-                <div class="stats-row reveal">
-                    <div class="stat-block">
-                        <div class="stat-number" data-count="5364" data-suffix="+">0</div>
-                        <div class="stat-label">Clients</div>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-block">
-                        <div class="stat-number" data-count="2387" data-suffix="+">0</div>
-                        <div class="stat-label">Projects Delivered</div>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-block">
-                        <div class="stat-number" data-count="10" data-suffix="+">0</div>
-                        <div class="stat-label">Years Running</div>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-block">
-                        <div class="stat-number" data-count="24" data-suffix="/7">0</div>
-                        <div class="stat-label">Support</div>
+                <div class="trust-inner reveal">
+                    <div class="trust-overline">By the numbers</div>
+                    <div class="stats-row">
+                        <div class="stat-block">
+                            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-number" data-count="5364" data-suffix="+">0</div>
+                            <div class="stat-label">Clients Worldwide</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-block">
+                            <div class="stat-icon"><i class="fa-solid fa-rocket"></i></div>
+                            <div class="stat-number" data-count="2387" data-suffix="+">0</div>
+                            <div class="stat-label">Projects Delivered</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-block">
+                            <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                            <div class="stat-number" data-count="10" data-suffix="+">0</div>
+                            <div class="stat-label">Years Running</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-block">
+                            <div class="stat-icon"><i class="fa-solid fa-headset"></i></div>
+                            <div class="stat-number" data-count="24" data-suffix="/7">0</div>
+                            <div class="stat-label">Expert Support</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <div class="wave-divider wave-divider-cyan-to-white">
+        <div class="wave-divider wave-divider-dark-to-white">
             <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0,40 C480,0 960,80 1440,20 L1440,80 L0,80 Z"></path>
+                <path d="M0,40 C480,0 960,80 1440,20 L1440,80 L0,80 Z" fill="var(--white)"></path>
             </svg>
         </div>
 
         <section class="why-section has-circuit-overlay">
             <div class="container">
                 <div class="section-intro reveal">
-                    <span class="overline">Why ZenithFX</span>
+                    <span class="overline">Why ValutFX</span>
                     <h2>What makes us <em>different</em></h2>
                 </div>
                 <div class="why-grid">
@@ -351,7 +390,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <a href="#/contact" class="btn btn-accent">Get Started <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="service-hero-image reveal">
-                        <img src="${image}" alt="${name}" loading="lazy">
+                        <img src="${image}" alt="${name}">
                     </div>
                 </div>
             </section>
@@ -404,8 +443,11 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>`;
     }
 
-    function breadcrumb(current) {
-        return `<div class="breadcrumb"><div class="container"><a href="#/">Home</a><i class="fa-solid fa-chevron-right"></i><span>Services</span><i class="fa-solid fa-chevron-right"></i><span class="current">${current}</span></div></div>`;
+    function breadcrumb(current, isService = true) {
+        const mid = isService
+            ? `<i class="fa-solid fa-chevron-right"></i><span>Services</span>`
+            : '';
+        return `<div class="breadcrumb"><div class="container"><a href="#/">Home</a>${mid}<i class="fa-solid fa-chevron-right"></i><span class="current">${current}</span></div></div>`;
     }
 
     // ==========================================
@@ -438,7 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
             slug: 'trading', name: 'Trading Platforms', icon: 'fa-chart-line',
             tagline: 'Everything you need to run a brokerage — real-time trading, multi-asset support, and the tools to acquire and manage traders.',
             color1: '#8B5CF6', color2: '#7C3AED',
-            image: 'images/service_trading.png',
+            image: 'images/service_trading_photo.jpeg',
             features: [
                 { title: 'Real-Time Market Data', desc: 'Fast price feeds across forex, crypto, stocks, and commodities with institutional-grade accuracy.' },
                 { title: 'Custom Trading Platform', desc: 'Branded web and mobile apps with modern charting, one-click execution, and your UI.' },
@@ -459,7 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
             slug: 'betting', name: 'Betting Platforms', icon: 'fa-dice',
             tagline: 'A complete betting operation — platform, odds engine, PTC integration, and full back-office control from day one.',
             color1: '#F59E0B', color2: '#D97706',
-            image: 'images/service_betting.png',
+            image: 'images/service_betting_photo.jpeg',
             features: [
                 { title: 'Betting Platform', desc: 'Sports and event betting with live markets, cash-out, and multi-language support.' },
                 { title: 'PTC Integration', desc: 'Paid-To-Click systems built into your platform for additional revenue and engagement.' },
@@ -480,7 +522,7 @@ document.addEventListener('DOMContentLoaded', () => {
             slug: 'websites', name: 'Website Creation', icon: 'fa-globe',
             tagline: 'Websites that look right, load fast, and actually bring in business. Designed around your brand, not a template.',
             color1: '#10B981', color2: '#059669',
-            image: 'images/service_websites.png',
+            image: 'images/service_websites_photo.jpeg',
             features: [
                 { title: 'Goal-Driven Design', desc: 'We start with what you want the site to do, then design every element to support that.' },
                 { title: 'Fast & Responsive', desc: 'Pixel-perfect on every device, optimized for Core Web Vitals and real-world performance.' },
@@ -501,7 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
             slug: 'voip', name: 'VoIP Solutions', icon: 'fa-phone-volume',
             tagline: 'Business phone systems that route calls intelligently, integrate with your CRM, and give you real-time visibility into what\'s happening.',
             color1: '#EF4444', color2: '#DC2626',
-            image: 'images/service_voip.png',
+            image: 'images/service_voip_photo.jpeg',
             features: [
                 { title: 'Business Phone Systems', desc: 'HD voice, virtual numbers in 100+ countries, enterprise PBX features at a reasonable cost.' },
                 { title: 'Smart Call Routing', desc: 'Route calls by skill, availability, time zone, or custom rules you define.' },
@@ -520,11 +562,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function aboutPage() {
         return `
         <div class="about-page">
-            ${breadcrumb('About Us')}
+            ${breadcrumb('About Us', false)}
             <section class="about-hero">
                 <div class="container">
                     <div class="section-intro reveal">
-                        <span class="overline">About ZenithFX</span>
+                        <span class="overline">About ValutFX</span>
                         <h2>The team <em>behind the systems</em></h2>
                     </div>
                     <div class="about-grid reveal">
@@ -570,25 +612,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <section class="trust-section">
                 <div class="container">
-                    <div class="stats-row reveal">
-                        <div class="stat-block">
-                            <div class="stat-number" data-count="5364" data-suffix="+">0</div>
-                            <div class="stat-label">Clients</div>
-                        </div>
-                        <div class="stat-divider"></div>
-                        <div class="stat-block">
-                            <div class="stat-number" data-count="2387" data-suffix="+">0</div>
-                            <div class="stat-label">Projects Delivered</div>
-                        </div>
-                        <div class="stat-divider"></div>
-                        <div class="stat-block">
-                            <div class="stat-number" data-count="10" data-suffix="+">0</div>
-                            <div class="stat-label">Years Running</div>
-                        </div>
-                        <div class="stat-divider"></div>
-                        <div class="stat-block">
-                            <div class="stat-number" data-count="24" data-suffix="/7">0</div>
-                            <div class="stat-label">Support</div>
+                    <div class="trust-inner reveal">
+                        <div class="trust-overline">By the numbers</div>
+                        <div class="stats-row">
+                            <div class="stat-block">
+                                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                                <div class="stat-number" data-count="5364" data-suffix="+">0</div>
+                                <div class="stat-label">Clients Worldwide</div>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-block">
+                                <div class="stat-icon"><i class="fa-solid fa-rocket"></i></div>
+                                <div class="stat-number" data-count="2387" data-suffix="+">0</div>
+                                <div class="stat-label">Projects Delivered</div>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-block">
+                                <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                                <div class="stat-number" data-count="10" data-suffix="+">0</div>
+                                <div class="stat-label">Years Running</div>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-block">
+                                <div class="stat-icon"><i class="fa-solid fa-headset"></i></div>
+                                <div class="stat-number" data-count="24" data-suffix="/7">0</div>
+                                <div class="stat-label">Expert Support</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -609,7 +658,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function contactPage() {
         return `
         <div class="contact-page">
-            ${breadcrumb('Contact')}
+            ${breadcrumb('Contact', false)}
             <section class="contact-section">
                 <div class="container">
                     <div class="section-intro reveal">
@@ -656,7 +705,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div class="contact-info-card">
                                 <img src="images/contact_email.png" alt="" class="contact-card-img" loading="lazy">
                                 <h4>Email</h4>
-                                <p>info@platformsfx.com</p>
+                                <p>info@valutfx.com</p>
                             </div>
                             <div class="contact-info-card">
                                 <img src="images/contact_phone.png" alt="" class="contact-card-img" loading="lazy">

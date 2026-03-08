@@ -5,14 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="ZenithFX builds complete tech ecosystems — CRM, trading platforms, betting systems, websites, and VoIP solutions for ambitious businesses.">
-    <title>ZenithFX | Tech Systems That Power Business</title>
+        content="ValutFX builds complete tech ecosystems — CRM, trading platforms, betting systems, websites, and VoIP solutions for ambitious businesses.">
+    <title>ValutFX | Tech Systems That Power Business</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="images/valutfx_logo.png">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -22,17 +23,20 @@
         <div class="container header-container">
             <div class="logo">
                 <a href="#/">
-                    <img src="images/zenithfx_logo.png" alt="ZenithFX Logo" class="logo-icon">
-                    <span>ZenithFX</span>
+                    <img src="images/valutfx_logo.png" alt="ValutFX Logo" class="logo-icon">
+                    <span>ValutFX</span>
                 </a>
             </div>
             <nav class="nav" id="mainNav">
                 <ul class="nav-links">
                     <li><a href="#/" class="nav-link" data-route="/">Home</a></li>
                     <li class="dropdown">
-                        <a href="#" class="nav-link dropdown-trigger">Services <i
-                                class="fa-solid fa-chevron-down"></i></a>
-                        <ul class="dropdown-menu">
+                        <button class="nav-link dropdown-trigger" type="button" aria-expanded="false"
+                            aria-controls="servicesMenu" aria-haspopup="true">
+                            <span>Services</span>
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu" id="servicesMenu">
                             <li><a href="#/crm"><i class="fa-solid fa-users-gear"></i> CRM</a></li>
                             <li><a href="#/trading"><i class="fa-solid fa-chart-line"></i> Trading Platforms</a></li>
                             <li><a href="#/betting"><i class="fa-solid fa-dice"></i> Betting Platforms</a></li>
@@ -46,7 +50,8 @@
             </nav>
             <div class="header-right">
                 <a href="#/contact" class="btn btn-primary btn-sm">Get Started</a>
-                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false"
+                    aria-controls="mobileNavOverlay">
                     <span></span><span></span><span></span>
                 </button>
             </div>
@@ -54,7 +59,7 @@
     </header>
 
     <!-- Mobile Nav Overlay -->
-    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <div class="mobile-nav-overlay" id="mobileNavOverlay" aria-hidden="true">
         <nav class="mobile-nav-content">
             <ul>
                 <li><a href="#/">Home</a></li>
@@ -70,14 +75,14 @@
     </div>
 
     <!-- Main SPA Content -->
-    <main id="app"></main>
+    <main id="app" tabindex="-1"></main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <h3 class="footer-logo">ZenithFX</h3>
+                    <h3 class="footer-logo">ValutFX</h3>
                     <p>We build complete tech ecosystems for ambitious businesses. From CRM to trading platforms — everything you need, under one roof.</p>
                     <div class="footer-socials">
                         <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
@@ -101,7 +106,7 @@
                     <ul>
                         <li><a href="#/about">About Us</a></li>
                         <li><a href="#/contact">Contact</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#/privacy">Privacy Policy</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
@@ -109,12 +114,12 @@
                     <ul class="footer-contact">
                         <li><i class="fa-solid fa-location-dot"></i> Bulgaria & UAE</li>
                         <li><i class="fa-solid fa-phone"></i> +971 50 123 4567</li>
-                        <li><i class="fa-solid fa-envelope"></i> info@platformsfx.com</li>
+                        <li><i class="fa-solid fa-envelope"></i> info@valutfx.com</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 ZenithFX. All rights reserved.</p>
+                <p>&copy; 2026 ValutFX. All rights reserved.</p>
             </div>
         </div>
     </footer>
